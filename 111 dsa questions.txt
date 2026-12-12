@@ -1,0 +1,68 @@
+Subject: Data Structure and Algorithm Lab
+1. Write a python code to insert element at a given position in array.
+2. Write a program to implement binary search tree traversal operation- Preorder
+3. Write a program to implement binary search tree traversal operation- Preorder
+4. Write a python code to find the sum of all odd numbers in an array.
+5. Write a python code to find the average, and min number from from array.
+6. Write a Program to find common elements from 2 arrays.
+7. Write a python code to find the maximum element and print the sum of odd numbers.
+8. Write a python code to generate Fibonacci series up to 5 number using array elements.
+9. Write a program to reverse the array
+10. Write a python code to find the transpose of a matrix.
+11. Write a program to insert elements at the last position of the linked list.
+12. Write a program to print sum of alternate node elements in doubly linked list.
+13. Write a program to reverse the nodes of a linked list.
+14. Write a program to delete element from linked list whose sum is equal to zero (consider negative numbers also in LL).
+15. Write a program to count number of nodes in singly linked list.
+16. Write a program to Merge Two Sorted Linked Lists
+17. Write a program to Merge Two Sorted Doubly Linked Lists
+18. Write a program to implement stack using Array with PUSH, POP operations
+19. Write a Program to Implement Linear Queue using linked list.
+20. Write a Program to Implement Priority Queue
+21. Write a Program to reverse a string using stack.
+22. Write a program to convert infix expression into postfix expression.
+23. Write a program to create a binary search tree, insert, and delete an element from binary search tree.
+MCA Department
+24. Write a program Count the total number of nodes in a binary tree.
+25. Write a program Construct an Expression Tree from postfix expression
+26. Write a program to implement Graph using adjacency list
+27. Write a program to perform following graph traversal operations: BFS Traversal
+28. Given an undirected graph with V vertices and E edges, write a program to check
+whether it contains any cycle or not.
+29. Write a python program to sort an array using Bubble Sort Algorithm
+30. Write a python program to sort an array using Quick Sort Algorithm.
+31. Write a program to count elements in array and print the sum of array element
+32. Write a python code to count frequency of each element in the array.
+33. Write a python code to merge two arrays into one.
+34. Write a python code to find duplicate elements in an array
+35. Write a python code for matrix multiplication.
+36. Write a python code for matrix addition.
+37. Write a python code for matrix subtraction.
+38. Write a python code to find the sum of diagonal elements.
+39. Write a python program to sort an array using Merge Sort Algorithm.
+40. Write a python program to search and element using Linear Search Algorithm
+41. Write a program to Find in-degree and out-degree of all vertices
+42. Write a program to reverse the singly linked list elements.
+43. Write a program to delete node from beginning in singly linked list.
+44. Write a program to create doubly link list and return the count of elements.
+45. Write a program to create a doubly linked list and search a value in it and return its
+position.
+46. Write a program for Insertion and Deletion in Singly Linked List
+47. Write a program to Insert at Specific Position
+48. Write a program to Delete from Beginning and from end in DLL
+MCA Department
+49. Write a Program to Implement Linear Queue using Array.
+50. Write a Program to Implement Circular Queue
+51. Write a Program to Implement Stack using Linked List
+52. Write a Program to check for balanced parentheses by using Stacks
+53. Write a program to create a binary search tree, and delete an element from binary
+search tree.
+54. Write a program to implement binary search tree traversal operation- postorder
+55. Write a program to implement binary search tree traversal operations- In order,
+Preorder and Post order
+56. Write a program to Find the height (or depth) of a binary tree
+57. Write a program to perform following graph traversal operations: DFS Traversal
+58. Write a program to implement Graph using adjacency matrix
+59. Write a python program to sort an array using Binary Search Algorithm
+60. Write a program to Remove duplicate element from given sorted Linked List:SLL: 3->3-
+>4->5
