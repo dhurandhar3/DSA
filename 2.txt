@@ -1,0 +1,43 @@
+2. Write a program to implement binary search tree traversal operation- Preorder  
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+def insert(root, data):
+    if root is None:
+        return Node(data)
+    if data < root.data:
+        root.left = insert(root.left, data)
+    else:
+        root.right = insert(root.right, data)
+    return root
+
+def preorder(root):
+    if root is not None:
+        print(root.data, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+root = None
+n = int(input("Enter number of nodes: "))
+
+for i in range(n):
+    value = int(input("Enter node value: "))
+    root = insert(root, value)
+
+print("Preorder traversal:")
+preorder(root)
+
+op=
+
+Enter number of nodes: 5
+Enter node value: 50
+Enter node value: 30
+Enter node value: 70
+Enter node value: 20
+Enter node value: 40
+Preorder traversal:
+50 30 20 40 70

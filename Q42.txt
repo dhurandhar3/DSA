@@ -1,0 +1,44 @@
+Write a program to reverse the singly linked list elements.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+head = None
+values = list(map(int, input("Enter linked list elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        tail = new_node
+    else:
+        tail.next = new_node
+        tail = new_node
+
+previous = None
+current = head
+
+while current is not None:
+    next_node = current.next
+    current.next = previous
+    previous = current
+    current = next_node
+
+head = previous
+
+print("Reversed linked list:")
+current = head
+while current is not None:
+    print(current.data, end="  ")
+    current = current.next
+print("None")
+
+
+Output
+Enter linked list elements: 1 2 3 4 5
+Reversed linked list:
+5 -> 4 -> 3 -> 2 -> 1 -> None

@@ -1,0 +1,54 @@
+Write a Program to Implement Linear Queue using Array.
+
+
+queue = []
+size = int(input("Enter queue size: "))
+
+while True:
+    print("\n1. Enqueue  2. Dequeue  3. Display  4. Exit")
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        if len(queue) == size:
+            print("Queue is full")
+        else:
+            value = int(input("Enter value: "))
+            queue.append(value)
+    elif choice == 2:
+        if len(queue) == 0:
+            print("Queue is empty")
+        else:
+            print("Deleted:", queue.pop(0))
+    elif choice == 3:
+        print("Queue:", queue)
+    elif choice == 4:
+        break
+    else:
+        print("Invalid choice")
+
+
+Output
+Enter queue size: 5
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 1
+Enter value: 10
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 1
+Enter value: 20
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 3
+Queue: [10, 20]
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 2
+Deleted: 10
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 3
+Queue: [20]
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 4

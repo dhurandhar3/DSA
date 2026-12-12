@@ -1,0 +1,45 @@
+12. Write a program to print sum of alternate node elements in doubly linked list.  
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+head = None
+tail = None
+
+n = int(input("Enter number of nodes: "))
+
+for i in range(n):
+    value = int(input("Enter value: "))
+    new_node = Node(value)
+
+    if head is None:
+        head = new_node
+        tail = new_node
+    else:
+        tail.next = new_node
+        new_node.prev = tail
+        tail = new_node
+
+total = 0
+position = 1
+temp = head
+
+while temp is not None:
+    if position % 2 != 0:
+        total += temp.data
+    position += 1
+    temp = temp.next
+
+print("Sum of alternate nodes:", total)
+
+op=
+Enter number of nodes: 5
+Enter value: 10
+Enter value: 20
+Enter value: 30
+Enter value: 40
+Enter value: 50
+Sum of alternate nodes: 90

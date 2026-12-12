@@ -1,0 +1,72 @@
+18. Write a program to implement stack using Array with PUSH, POP operations 
+
+stack = []
+top = -1
+size = int(input("Enter stack size: "))
+
+while True:
+    print("\n1. PUSH")
+    print("2. POP")
+    print("3. DISPLAY")
+    print("4. EXIT")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        if top == size - 1:
+            print("Stack Overflow")
+        else:
+            value = int(input("Enter value: "))
+            stack.append(value)
+            top += 1
+            print("Element pushed")
+
+    elif choice == 2:
+        if top == -1:
+            print("Stack Underflow")
+        else:
+            print("Popped element:", stack[top])
+            stack.pop()
+            top -= 1
+
+    elif choice == 3:
+        if top == -1:
+            print("Stack is empty")
+        else:
+            print("Stack:", end=" ")
+            i = top
+            while i >= 0:
+                print(stack[i], end=" ")
+                i -= 1
+
+    elif choice == 4:
+        break
+
+    else:
+        print("Invalid choice")
+
+op=
+Enter stack size: 3
+
+1. PUSH
+2. POP
+3. DISPLAY
+4. EXIT
+Enter choice: 1
+Enter value: 10
+Element pushed
+
+1. PUSH
+2. POP
+3. DISPLAY
+4. EXIT
+Enter choice: 1
+Enter value: 20
+Element pushed
+
+1. PUSH
+2. POP
+3. DISPLAY
+4. EXIT
+Enter choice: 3
+Stack: 20 10

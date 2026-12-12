@@ -1,0 +1,43 @@
+25. Write a program Construct an Expression Tree from postfix expression 
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+expression = input("Enter postfix expression: ")
+
+stack = []
+
+for ch in expression:
+    if ch == " ":
+        continue
+
+    new_node = Node(ch)
+
+    if ch == "+" or ch == "-" or ch == "*" or ch == "/":
+        new_node.right = stack.pop()
+        new_node.left = stack.pop()
+
+    stack.append(new_node)
+
+root = stack.pop()
+
+def inorder(root):
+    if root is not None:
+        if root.left is not None:
+            print("(", end="")
+
+        inorder(root.left)
+        print(root.data, end="")
+        inorder(root.right)
+
+        if root.right is not None:
+            print(")", end="")
+
+print("Infix expression:", end=" ")
+inorder(root)
+
+op=Enter postfix expression: AB+C*
+Infix expression: ((A+B)*C)

@@ -1,0 +1,29 @@
+6. Write a Program to find common elements from 2 arrays. 
+
+a = list(map(int, input("Enter first array: ").split()))
+b = list(map(int, input("Enter second array: ").split()))
+
+print("Common elements:")
+
+for i in range(len(a)):
+    found = False
+
+    for j in range(len(b)):
+        if a[i] == b[j]:
+            found = True
+
+    if found:
+        duplicate = False
+
+        for k in range(i):
+            if a[k] == a[i]:
+                duplicate = True
+
+        if not duplicate:
+            print(a[i], end=" ")
+
+op=
+Enter first array: 10 20 30 40
+Enter second array: 20 30 50 60
+Common elements:
+20 30

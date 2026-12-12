@@ -1,0 +1,22 @@
+7. Write a python code to find the maximum element and print the sum of odd numbers. 
+
+arr = list(map(int, input("Enter array elements separated by space: ").split()))
+
+maximum = arr[0]
+total = 0
+
+for x in arr:
+    if x > maximum:
+        maximum = x
+
+    if x % 2 != 0:
+        total += x
+
+print("Maximum element:", maximum)
+print("Sum of odd numbers:", total)
+
+op=
+Enter array elements separated by space: 11 24 37 18 9
+Maximum element: 37
+Sum of odd numbers: 57
+

@@ -1,0 +1,32 @@
+Write a program to check for balanced parentheses by using Stacks.
+
+
+expression = input("Enter an expression: ")
+stack = []
+balanced = True
+
+for ch in expression:
+    if ch == '(' or ch == '[' or ch == '{':
+        stack.append(ch)
+    elif ch == ')' or ch == ']' or ch == '}':
+        if len(stack) == 0:
+            balanced = False
+            break
+
+        top = stack.pop()
+        if (ch == ')' and top != '(') or (ch == ']' and top != '[') or (ch == '}' and top != '{'):
+            balanced = False
+            break
+
+if len(stack) != 0:
+    balanced = False
+
+if balanced:
+    print("Parentheses are balanced")
+else:
+    print("Parentheses are not balanced")
+
+
+Output
+Enter an expression: {[()]}
+Parentheses are balanced

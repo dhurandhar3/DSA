@@ -1,0 +1,22 @@
+Write a python program to search an element using Linear Search Algorithm.
+
+
+arr = list(map(int, input("Enter array elements: ").split()))
+key = int(input("Enter element to search: "))
+
+position = -1
+for i in range(len(arr)):
+    if arr[i] == key:
+        position = i
+        break
+
+if position == -1:
+    print("Element not found")
+else:
+    print("Element found at position:", position + 1)
+
+
+Output
+Enter array elements: 10 20 30 40
+Enter element to search: 30
+Element found at position: 3

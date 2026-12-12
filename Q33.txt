@@ -1,0 +1,15 @@
+Write a python code to merge two arrays into one.
+
+
+arr1 = list(map(int, input("Enter first array: ").split()))
+arr2 = list(map(int, input("Enter second array: ").split()))
+
+merged = arr1 + arr2
+
+print("Merged array:", merged)
+
+
+Output
+Enter first array: 1 2 3
+Enter second array: 4 5 6
+Merged array: [1, 2, 3, 4, 5, 6]

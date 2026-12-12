@@ -1,0 +1,44 @@
+26. Write a program to implement Graph using adjacency list 
+
+v = int(input("Enter number of vertices: "))
+
+graph = []
+
+for i in range(v):
+    graph.append([])
+
+e = int(input("Enter number of edges: "))
+
+for i in range(e):
+    u = int(input("Enter starting vertex: "))
+    w = int(input("Enter ending vertex: "))
+
+    graph[u].append(w)
+    graph[w].append(u)
+
+print("Adjacency List:")
+
+for i in range(v):
+    print(i, ":", end=" ")
+
+    for j in range(len(graph[i])):
+        print(graph[i][j], end=" ")
+
+    print()
+
+
+op=Enter number of vertices: 4
+Enter number of edges: 4
+Enter starting vertex: 0
+Enter ending vertex: 1
+Enter starting vertex: 0
+Enter ending vertex: 2
+Enter starting vertex: 1
+Enter ending vertex: 2
+Enter starting vertex: 2
+Enter ending vertex: 3
+Adjacency List:
+0 : 1 2
+1 : 0 2
+2 : 0 1 3
+3 : 2

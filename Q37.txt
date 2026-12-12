@@ -1,0 +1,40 @@
+Write a python code for matrix subtraction.
+
+
+r = int(input("Enter number of rows: "))
+c = int(input("Enter number of columns: "))
+
+print("Enter first matrix:")
+a = []
+for i in range(r):
+    a.append(list(map(int, input().split())))
+
+print("Enter second matrix:")
+b = []
+for i in range(r):
+    b.append(list(map(int, input().split())))
+
+result = []
+for i in range(r):
+    row = []
+    for j in range(c):
+        row.append(a[i][j] - b[i][j])
+    result.append(row)
+
+print("Subtraction:")
+for row in result:
+    print(row)
+
+
+Output
+Enter number of rows: 2
+Enter number of columns: 2
+Enter first matrix:
+5 6
+7 8
+Enter second matrix:
+1 2
+3 4
+Subtraction:
+[4, 4]
+[4, 4]

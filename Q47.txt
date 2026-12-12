@@ -1,0 +1,55 @@
+Write a program to insert at specific position.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+head = None
+values = list(map(int, input("Enter linked list elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        tail = new_node
+    else:
+        tail.next = new_node
+        tail = new_node
+
+value = int(input("Enter value to insert: "))
+position = int(input("Enter position (starting from 1): "))
+new_node = Node(value)
+
+if position == 1:
+    new_node.next = head
+    head = new_node
+else:
+    current = head
+    count = 1
+    while current is not None and count < position - 1:
+        current = current.next
+        count += 1
+
+    if current is None:
+        print("Invalid position")
+    else:
+        new_node.next = current.next
+        current.next = new_node
+
+print("Linked list:")
+current = head
+while current is not None:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+
+Output
+Enter linked list elements: 10 20 30 40
+Enter value to insert: 25
+Enter position (starting from 1): 3
+Linked list:
+10 -> 20 -> 25 -> 30 -> 40 -> None

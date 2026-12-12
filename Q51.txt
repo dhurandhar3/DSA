@@ -1,0 +1,63 @@
+Write a Program to Implement Stack using Linked List.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+top = None
+
+while True:
+    print("\n1. Push  2. Pop  3. Display  4. Exit")
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        value = int(input("Enter value: "))
+        new_node = Node(value)
+        new_node.next = top
+        top = new_node
+    elif choice == 2:
+        if top is None:
+            print("Stack is empty")
+        else:
+            print("Popped:", top.data)
+            top = top.next
+    elif choice == 3:
+        current = top
+        print("Stack:", end=" ")
+        while current is not None:
+            print(current.data, end=" ")
+            current = current.next
+        print()
+    elif choice == 4:
+        break
+    else:
+        print("Invalid choice")
+
+
+Output
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 1
+Enter value: 10
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 1
+Enter value: 20
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 3
+Stack: 20 10
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 2
+Popped: 20
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 3
+Stack: 10
+
+1. Push  2. Pop  3. Display  4. Exit
+Enter choice: 4

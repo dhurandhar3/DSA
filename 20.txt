@@ -1,0 +1,42 @@
+20. Write a Program to Implement Priority Queue 
+
+queue = []
+
+n = int(input("Enter number of elements: "))
+
+for i in range(n):
+    value = int(input("Enter value: "))
+    priority = int(input("Enter priority: "))
+    queue.append([priority, value])
+
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if queue[j][0] > queue[j + 1][0]:
+            temp = queue[j]
+            queue[j] = queue[j + 1]
+            queue[j + 1] = temp
+
+print("Priority Queue:")
+
+for i in range(n):
+    print("Value:", queue[i][1], "Priority:", queue[i][0])
+
+if n > 0:
+    print("Deleted element:", queue[0][1])
+else:
+    print("Queue is empty")
+
+
+op=
+Enter number of elements: 3
+Enter value: 100
+Enter priority: 3
+Enter value: 200
+Enter priority: 1
+Enter value: 300
+Enter priority: 2
+Priority Queue:
+Value: 200 Priority: 1
+Value: 300 Priority: 2
+Value: 100 Priority: 3
+Deleted element: 200

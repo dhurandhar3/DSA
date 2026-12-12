@@ -1,0 +1,24 @@
+Write a python code to find the sum of diagonal elements.
+
+
+n = int(input("Enter order of square matrix: "))
+
+matrix = []
+print("Enter matrix:")
+for i in range(n):
+    matrix.append(list(map(int, input().split())))
+
+total = 0
+for i in range(n):
+    total += matrix[i][i]
+
+print("Sum of main diagonal elements:", total)
+
+
+Output
+Enter order of square matrix: 3
+Enter matrix:
+1 2 3
+4 5 6
+7 8 9
+Sum of main diagonal elements: 15

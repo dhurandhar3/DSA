@@ -1,0 +1,34 @@
+Write a python program to sort an array using Binary Search Algorithm.
+
+
+# Binary Search is a searching algorithm, not a sorting algorithm.
+# The array must be sorted before applying binary search.
+
+arr = list(map(int, input("Enter sorted array elements: ").split()))
+key = int(input("Enter element to search: "))
+
+low = 0
+high = len(arr) - 1
+position = -1
+
+while low <= high:
+    mid = (low + high) // 2
+
+    if arr[mid] == key:
+        position = mid
+        break
+    elif key < arr[mid]:
+        high = mid - 1
+    else:
+        low = mid + 1
+
+if position == -1:
+    print("Element not found")
+else:
+    print("Element found at position:", position + 1)
+
+
+Output
+Enter sorted array elements: 10 20 30 40 50
+Enter element to search: 30
+Element found at position: 3

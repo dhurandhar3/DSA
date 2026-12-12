@@ -1,0 +1,69 @@
+Write a program to create a binary search tree, and delete an element from binary search tree.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+def insert(root, value):
+    if root is None:
+        return Node(value)
+    if value < root.data:
+        root.left = insert(root.left, value)
+    else:
+        root.right = insert(root.right, value)
+    return root
+
+
+def find_min(root):
+    while root.left is not None:
+        root = root.left
+    return root
+
+
+def delete(root, value):
+    if root is None:
+        return None
+    if value < root.data:
+        root.left = delete(root.left, value)
+    elif value > root.data:
+        root.right = delete(root.right, value)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+        successor = find_min(root.right)
+        root.data = successor.data
+        root.right = delete(root.right, successor.data)
+    return root
+
+
+def inorder(root):
+    if root is not None:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+
+root = None
+values = list(map(int, input("Enter BST elements: ").split()))
+for value in values:
+    root = insert(root, value)
+
+key = int(input("Enter element to delete: "))
+root = delete(root, key)
+
+print("BST after deletion (inorder):")
+inorder(root)
+print()
+
+
+Output
+Enter BST elements: 50 30 70 20 40 60 80
+Enter element to delete: 30
+BST after deletion (inorder):
+20 40 50 60 70 80

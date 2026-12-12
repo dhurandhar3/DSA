@@ -1,0 +1,20 @@
+Write a program to count elements in array and print the sum of array element.
+
+
+arr = list(map(int, input("Enter array elements separated by space: ").split()))
+
+count = 0
+total = 0
+
+for x in arr:
+    count += 1
+    total += x
+
+print("Number of elements:", count)
+print("Sum of elements:", total)
+
+
+Output
+Enter array elements separated by space: 10 20 30 40
+Number of elements: 4
+Sum of elements: 100

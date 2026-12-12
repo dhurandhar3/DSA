@@ -1,0 +1,60 @@
+14. Write a program to delete element from linked list whose sum is equal to zero (consider negative numbers also in LL).  
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+head = None
+n = int(input("Enter number of nodes: "))
+
+for i in range(n):
+    value = int(input("Enter value: "))
+    new_node = Node(value)
+
+    if head is None:
+        head = new_node
+    else:
+        temp = head
+        while temp.next is not None:
+            temp = temp.next
+        temp.next = new_node
+
+dummy = Node(0)
+dummy.next = head
+prefix_sum = 0
+seen = {0: dummy}
+temp = head
+
+while temp is not None:
+    prefix_sum += temp.data
+    seen[prefix_sum] = temp
+    temp = temp.next
+
+prefix_sum = 0
+temp = dummy
+
+while temp is not None:
+    prefix_sum += temp.data
+
+    if prefix_sum in seen:
+        temp.next = seen[prefix_sum].next
+
+    temp = temp.next
+
+head = dummy.next
+
+print("Linked list after deletion:", end=" ")
+temp = head
+
+while temp is not None:
+    print(temp.data, end=" ")
+    temp = temp.next
+
+op=Enter number of nodes: 5
+Enter value: 1
+Enter value: 2
+Enter value: -3
+Enter value: 3
+Enter value: 1
+Linked list after deletion: 3 1

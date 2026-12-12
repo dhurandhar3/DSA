@@ -1,0 +1,28 @@
+Write a program to implement Graph using adjacency matrix.
+
+
+n = int(input("Enter number of vertices: "))
+matrix = []
+
+print("Enter adjacency matrix row by row:")
+for i in range(n):
+    row = list(map(int, input().split()))
+    matrix.append(row)
+
+print("Adjacency Matrix:")
+for i in range(n):
+    for j in range(n):
+        print(matrix[i][j], end=" ")
+    print()
+
+
+Output
+Enter number of vertices: 3
+Enter adjacency matrix row by row:
+0 1 0
+1 0 1
+0 1 0
+Adjacency Matrix:
+0 1 0
+1 0 1
+0 1 0

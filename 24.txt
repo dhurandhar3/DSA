@@ -1,0 +1,44 @@
+24. Write a program Count the total number of nodes in a binary tree. 
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+def insert(root, data):
+    if root is None:
+        return Node(data)
+
+    if data < root.data:
+        root.left = insert(root.left, data)
+    else:
+        root.right = insert(root.right, data)
+
+    return root
+
+def count_nodes(root):
+    if root is None:
+        return 0
+
+    return 1 + count_nodes(root.left) + count_nodes(root.right)
+
+root = None
+
+n = int(input("Enter number of nodes: "))
+
+for i in range(n):
+    value = int(input("Enter node value: "))
+    root = insert(root, value)
+
+print("Total number of nodes:", count_nodes(root))
+
+
+op=Enter number of nodes: 5
+Enter node value: 40
+Enter node value: 20
+Enter node value: 60
+Enter node value: 10
+Enter node value: 30
+Total number of nodes: 5

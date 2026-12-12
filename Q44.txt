@@ -1,0 +1,35 @@
+Write a program to create doubly linked list and return the count of elements.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+
+head = None
+tail = None
+values = list(map(int, input("Enter elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = tail = new_node
+    else:
+        tail.next = new_node
+        new_node.prev = tail
+        tail = new_node
+
+count = 0
+current = head
+while current is not None:
+    count += 1
+    current = current.next
+
+print("Number of nodes:", count)
+
+
+Output
+Enter elements: 10 20 30 40
+Number of nodes: 4

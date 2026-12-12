@@ -1,0 +1,22 @@
+5. Write a python code to find the average, and min number from from array. 
+
+arr = list(map(int, input("Enter array elements separated by space: ").split()))
+
+total = 0
+minimum = arr[0]
+
+for x in arr:
+    total += x
+    if x < minimum:
+        minimum = x
+
+average = total / len(arr)
+
+print("Average:", average)
+print("Minimum number:", minimum)
+
+
+op=
+Enter array elements separated by space: 12 8 20 6 14
+Average: 12.0
+Minimum number: 6

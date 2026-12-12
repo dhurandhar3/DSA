@@ -1,0 +1,39 @@
+15. Write a program to count number of nodes in singly linked list.  
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+head = None
+n = int(input("Enter number of nodes: "))
+
+for i in range(n):
+    value = int(input("Enter value: "))
+    new_node = Node(value)
+
+    if head is None:
+        head = new_node
+    else:
+        temp = head
+        while temp.next is not None:
+            temp = temp.next
+        temp.next = new_node
+
+count = 0
+temp = head
+
+while temp is not None:
+    count += 1
+    temp = temp.next
+
+print("Number of nodes:", count)
+
+op=
+Enter number of nodes: 4
+Enter value: 5
+Enter value: 10
+Enter value: 15
+Enter value: 20
+Number of nodes: 4

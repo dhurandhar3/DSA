@@ -1,0 +1,66 @@
+16. Write a program to Merge Two Sorted Linked Lists 
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+def create_list(n):
+    head = None
+    tail = None
+
+    for i in range(n):
+        value = int(input("Enter value: "))
+        new_node = Node(value)
+
+        if head is None:
+            head = new_node
+            tail = new_node
+        else:
+            tail.next = new_node
+            tail = new_node
+
+    return head
+
+n1 = int(input("Enter number of nodes in first list: "))
+head1 = create_list(n1)
+
+n2 = int(input("Enter number of nodes in second list: "))
+head2 = create_list(n2)
+
+dummy = Node(0)
+tail = dummy
+
+while head1 is not None and head2 is not None:
+    if head1.data <= head2.data:
+        tail.next = head1
+        head1 = head1.next
+    else:
+        tail.next = head2
+        head2 = head2.next
+
+    tail = tail.next
+
+if head1 is not None:
+    tail.next = head1
+else:
+    tail.next = head2
+
+print("Merged linked list:", end=" ")
+temp = dummy.next
+
+while temp is not None:
+    print(temp.data, end=" ")
+    temp = temp.next
+
+op=
+Enter number of nodes in first list: 3
+Enter value: 10
+Enter value: 30
+Enter value: 50
+Enter number of nodes in second list: 3
+Enter value: 20
+Enter value: 40
+Enter value: 60
+Merged linked list: 10 20 30 40 50 60

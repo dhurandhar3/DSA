@@ -1,0 +1,53 @@
+27. Write a program to perform following graph traversal operations: BFS Traversal 
+
+v = int(input("Enter number of vertices: "))
+
+graph = []
+
+for i in range(v):
+    graph.append([])
+
+e = int(input("Enter number of edges: "))
+
+for i in range(e):
+    u = int(input("Enter starting vertex: "))
+    w = int(input("Enter ending vertex: "))
+
+    graph[u].append(w)
+    graph[w].append(u)
+
+start = int(input("Enter starting vertex: "))
+
+visited = [False] * v
+queue = [start]
+visited[start] = True
+front = 0
+
+print("BFS Traversal:", end=" ")
+
+while front < len(queue):
+    current = queue[front]
+    front += 1
+
+    print(current, end=" ")
+
+    for i in range(len(graph[current])):
+        neighbour = graph[current][i]
+
+        if not visited[neighbour]:
+            visited[neighbour] = True
+            queue.append(neighbour)
+
+op=Enter number of vertices: 5
+Enter number of edges: 4
+Enter starting vertex: 0
+Enter ending vertex: 1
+Enter starting vertex: 0
+Enter ending vertex: 2
+Enter starting vertex: 1
+Enter ending vertex: 3
+Enter starting vertex: 2
+Enter ending vertex: 4
+Enter starting vertex: 0
+BFS Traversal: 0 1 2 3 4
+

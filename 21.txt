@@ -1,0 +1,18 @@
+21. Write a Program to reverse a string using stack. 
+
+stack = []
+
+string = input("Enter a string: ")
+
+for ch in string:
+    stack.append(ch)
+
+reverse = ""
+
+while len(stack) > 0:
+    reverse += stack.pop()
+
+print("Reversed string:", reverse)
+
+op=Enter a string: PYTHON
+Reversed string: NOHTYP

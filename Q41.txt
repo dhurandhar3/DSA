@@ -1,0 +1,32 @@
+Write a program to find in-degree and out-degree of all vertices.
+
+
+n = int(input("Enter number of vertices: "))
+e = int(input("Enter number of directed edges: "))
+
+indegree = [0] * n
+outdegree = [0] * n
+
+print("Enter edges (source destination), using vertices 0 to", n - 1)
+for i in range(e):
+    u, v = map(int, input().split())
+    outdegree[u] += 1
+    indegree[v] += 1
+
+for i in range(n):
+    print("Vertex", i, "- In-degree:", indegree[i],
+          "Out-degree:", outdegree[i])
+
+
+Output
+Enter number of vertices: 4
+Enter number of directed edges: 4
+Enter edges (source destination), using vertices 0 to 3
+0 1
+0 2
+1 2
+2 3
+Vertex 0 - In-degree: 0 Out-degree: 2
+Vertex 1 - In-degree: 1 Out-degree: 1
+Vertex 2 - In-degree: 2 Out-degree: 1
+Vertex 3 - In-degree: 1 Out-degree: 0

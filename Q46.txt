@@ -1,0 +1,60 @@
+Write a program for Insertion and Deletion in Singly Linked List.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+head = None
+values = list(map(int, input("Enter initial elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = new_node
+        tail = new_node
+    else:
+        tail.next = new_node
+        tail = new_node
+
+new_value = int(input("Enter value to insert at end: "))
+new_node = Node(new_value)
+if head is None:
+    head = new_node
+else:
+    current = head
+    while current.next is not None:
+        current = current.next
+    current.next = new_node
+
+delete_value = int(input("Enter value to delete: "))
+if head is not None and head.data == delete_value:
+    head = head.next
+else:
+    current = head
+    while current is not None and current.next is not None:
+        if current.next.data == delete_value:
+            current.next = current.next.next
+            break
+        current = current.next
+
+print("Final linked list:")
+current = head
+while current is not None:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+
+Output
+Enter initial elements: 10 20 30
+Enter value to insert at end: 25
+Enter value to delete: 20
+Final linked list:
+10 -> 30 -> 25 -> NoneEnter initial elements: 10 20 30
+Enter value to insert at end: 25
+Enter value to delete: 20
+Final linked list:
+10 -> 30 -> 25 -> None

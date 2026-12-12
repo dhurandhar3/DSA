@@ -1,0 +1,59 @@
+28. Given an undirected graph with V vertices and E edges, write a program to check whether it contains any cycle or not. 
+
+def check_cycle(vertex, parent, graph, visited):
+    visited[vertex] = True
+
+    for i in range(len(graph[vertex])):
+        neighbour = graph[vertex][i]
+
+        if not visited[neighbour]:
+            if check_cycle(neighbour, vertex, graph, visited):
+                return True
+
+        elif neighbour != parent:
+            return True
+
+    return False
+
+v = int(input("Enter number of vertices: "))
+
+graph = []
+
+for i in range(v):
+    graph.append([])
+
+e = int(input("Enter number of edges: "))
+
+for i in range(e):
+    u = int(input("Enter starting vertex: "))
+    w = int(input("Enter ending vertex: "))
+
+    graph[u].append(w)
+    graph[w].append(u)
+
+visited = [False] * v
+cycle = False
+
+for i in range(v):
+    if not visited[i]:
+        if check_cycle(i, -1, graph, visited):
+            cycle = True
+            break
+
+if cycle:
+    print("Graph contains a cycle")
+else:
+    print("Graph does not contain a cycle")
+
+
+op=Enter number of vertices: 4
+Enter number of edges: 4
+Enter starting vertex: 0
+Enter ending vertex: 1
+Enter starting vertex: 1
+Enter ending vertex: 2
+Enter starting vertex: 2
+Enter ending vertex: 0
+Enter starting vertex: 2
+Enter ending vertex: 3
+Graph contains a cycle

@@ -1,0 +1,43 @@
+Write a program to create a doubly linked list and search a value in it and return its position.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+
+head = None
+tail = None
+values = list(map(int, input("Enter elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = tail = new_node
+    else:
+        tail.next = new_node
+        new_node.prev = tail
+        tail = new_node
+
+key = int(input("Enter value to search: "))
+current = head
+position = 1
+
+while current is not None:
+    if current.data == key:
+        break
+    current = current.next
+    position += 1
+
+if current is None:
+    print("Value not found")
+else:
+    print("Value found at position:", position)
+
+
+Output
+Enter elements: 10 20 30 40
+Enter value to search: 30
+Value found at position: 3

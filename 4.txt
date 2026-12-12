@@ -1,0 +1,16 @@
+4. Write a python code to find the sum of all odd numbers in an array
+
+arr = list(map(int, input("Enter array elements separated by space: ").split()))
+
+total = 0
+
+for x in arr:
+    if x % 2 != 0:
+        total += x
+
+print("Sum of odd numbers:", total)
+
+
+op=
+Enter array elements separated by space: 10 15 20 25 30
+Sum of odd numbers: 40

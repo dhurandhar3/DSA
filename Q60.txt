@@ -1,0 +1,40 @@
+Write a program to remove duplicate element from given sorted Linked List: SLL: 3->3->4->5.
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+head = None
+tail = None
+values = list(map(int, input("Enter sorted linked list elements: ").split()))
+
+for value in values:
+    new_node = Node(value)
+    if head is None:
+        head = tail = new_node
+    else:
+        tail.next = new_node
+        tail = new_node
+
+current = head
+while current is not None and current.next is not None:
+    if current.data == current.next.data:
+        current.next = current.next.next
+    else:
+        current = current.next
+
+print("Linked list after removing duplicates:")
+current = head
+while current is not None:
+    print(current.data, end=" -> ")
+    current = current.next
+print("None")
+
+
+Output
+Enter sorted linked list elements: 3 3 4 5
+Linked list after removing duplicates:
+3 -> 4 -> 5 -> None

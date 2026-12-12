@@ -1,0 +1,77 @@
+Write a Program to Implement Circular Queue.
+
+
+size = int(input("Enter circular queue size: "))
+queue = [0] * size
+front = -1
+rear = -1
+
+while True:
+    print("\n1. Enqueue  2. Dequeue  3. Display  4. Exit")
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        if (rear + 1) % size == front:
+            print("Queue is full")
+        else:
+            value = int(input("Enter value: "))
+            if front == -1:
+                front = 0
+            rear = (rear + 1) % size
+            queue[rear] = value
+    elif choice == 2:
+        if front == -1:
+            print("Queue is empty")
+        else:
+            print("Deleted:", queue[front])
+            if front == rear:
+                front = rear = -1
+            else:
+                front = (front + 1) % size
+    elif choice == 3:
+        if front == -1:
+            print("Queue is empty")
+        else:
+            i = front
+            print("Queue:", end=" ")
+            while True:
+                print(queue[i], end=" ")
+                if i == rear:
+                    break
+                i = (i + 1) % size
+            print()
+    elif choice == 4:
+        break
+    else:
+        print("Invalid choice")
+
+
+Output
+Enter circular queue size: 5
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 1
+Enter value: 10
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 1
+Enter value: 20
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 1
+Enter value: 30
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 3
+Queue: 10 20 30
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 2
+Deleted: 10
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 3
+Queue: 20 30
+
+1. Enqueue  2. Dequeue  3. Display  4. Exit
+Enter choice: 4
